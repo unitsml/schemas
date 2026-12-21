@@ -1,0 +1,42 @@
+= Contributing to UnitsML
+:toc:
+
+UnitsML is developed in the CalConnect TC UNITS and is open to external
+contributions. Please open an issue or a pull request in the relevant
+repository under the https://github.com/unitsml[unitsml organization].
+
+== Contributor License Agreement
+
+Before a first pull request can be merged in a UnitsML repository, the
+contributor must be covered by the Ribose Contributor License Agreement (CLA),
+which covers contributions across the UnitsML GitHub organization. The
+`cla/ribose` status check on every pull request reports the contributor's
+coverage.
+
+* **Individual contributors** sign the Individual CLA (ICLA) at
+  https://cla.ribose.com/icla[cla.ribose.com/icla] by signing in with GitHub
+  and agreeing to the agreement shown on the page.
+* **Corporate contributors** whose employer has an executed Organization CLA
+  (OCLA) are covered when the employer's Point of Contact adds their GitHub
+  handle to Schedule A at
+  https://cla.ribose.com/organizations[cla.ribose.com/organizations].
+* The full signing guide, including the treatment of commits made from other
+  email addresses and of third-party material, is at
+  https://github.com/riboseinc/cla/blob/main/docs/SIGNING.md[riboseinc/cla].
+
+If a pull request's `cla/ribose` check does not turn green after signing,
+push an update or ask a maintainer to re-run the check.
+
+== Contribution workflow
+
+* Open a pull request against the `main` branch of the repository.
+* Include tests or validation changes for behavioral changes.
+* Keep commits focused and follow the repository's existing conventions.
+* All changes are reviewed and merged through pull requests.
+
+== Reporting issues
+
+Use the issue tracker of the relevant repository for bugs, data corrections,
+and feature requests. For data corrections in UnitsDB, include the current
+definition, the proposed correction, and a normative reference where one
+exists.
