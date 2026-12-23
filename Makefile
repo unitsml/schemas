@@ -22,8 +22,11 @@ XERCESPATH := xsdvi/xercesImpl.jar
 XSDVIPATH := xsdvi/xsdvi.jar
 XS3PPATH := xsl/xs3p.xsl
 
-PREFIXES_PATH := https://raw.githubusercontent.com/unitsml/unitsdb/v2.2.2/prefixes.yaml
-UNITS_PATH := https://raw.githubusercontent.com/unitsml/unitsdb/v2.2.2/units.yaml
+# unitsdb release tag the schema templates are generated from
+UNITSDB_TAG ?= v2.2.7
+
+PREFIXES_PATH := https://raw.githubusercontent.com/unitsml/unitsdb/$(UNITSDB_TAG)/prefixes.yaml
+UNITS_PATH := https://raw.githubusercontent.com/unitsml/unitsdb/$(UNITSDB_TAG)/units.yaml
 
 all: unitsml/$(CURR_SCHEMA).xsd docs
 
@@ -76,10 +79,16 @@ templates/units.xml:
 unitsml/$(CURR_SCHEMA).xsd: templates/prefixes.xml templates/units.xml
 	xsltproc --nonet --output $@ templates/xsdprocess.xsl templates/$(CURR_SCHEMA).template
 
+# Regenerated documentation is committed through a pull request. This target
+# only prints the manual steps: it never runs git add, commit or push.
 gitupdate:
-	git add doc
-	git commit -m "XSD docs generated"
-	git push
+	@echo "Schema documentation generated under docs/."
+	@echo "Review the diff, stage explicit paths, and open a pull request:"
+	@echo "  git status --short docs"
+	@echo "  git add docs/unitsml/<changed paths>"
+	@echo "  git commit -m 'Regenerate schema documentation'"
+	@echo "  git push -u origin <branch>"
+	@echo "  gh pr create --base main --head <branch>"
 
 clean:
 	rm -rf doc xsl xsdvi
@@ -87,4 +96,4 @@ clean:
 distclean: clean
 	rm -rf .archive
 
-.PHONY: all clean setup distclean
+.PHONY: all clean setup distclean docs gitupdate

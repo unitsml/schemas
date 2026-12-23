@@ -62,6 +62,11 @@ make docs
 This command will download all necessary dependencies under `.archives/`
 and place them in corresponding paths.
 
+Regenerated documentation is committed through a pull request: review the
+`docs/` diff, stage the changed paths explicitly, and open the PR. `make
+gitupdate` prints these manual steps and never runs `git add`, `commit`, or
+`push`.
+
 == Copyright
 
 The content of this repository belongs to the UnitsML group.
