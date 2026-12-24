@@ -23,7 +23,7 @@ XSDVIPATH := xsdvi/xsdvi.jar
 XS3PPATH := xsl/xs3p.xsl
 
 # unitsdb release tag the schema templates are generated from
-UNITSDB_TAG ?= v2.2.7
+UNITSDB_TAG ?= v2.2.8
 
 PREFIXES_PATH := https://raw.githubusercontent.com/unitsml/unitsdb/$(UNITSDB_TAG)/prefixes.yaml
 UNITS_PATH := https://raw.githubusercontent.com/unitsml/unitsdb/$(UNITSDB_TAG)/units.yaml
